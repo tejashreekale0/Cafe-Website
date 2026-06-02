@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="cafeApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Nova Brew</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+  <script src="app.js"></script>
+  <style>
+    body { font-family: Times New Roman, sans-serif; margin: 20px; }
+    nav a { margin-right: 15px; }
+    .menu-item { margin-bottom: 10px; }
+    .active-link { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to Nova Brew!</h1>
+
+  <nav>
+    <a href="#!/" ng-class="{'active-link': location.path() === '/'}">Home</a>
+    <a href="#!/menu" ng-class="{'active-link': location.path() === '/menu'}">Menu</a>
+    <a href="#!/events" ng-class="{'active-link': location.path() === '/events'}">Events</a>
+    <a href="#!/reviews" ng-class="{'active-link': location.path() === '/reviews'}">Reviews</a>   
+    <a href="#!/contact" ng-class="{'active-link': location.path() === '/contact'}">Contact</a>
+  </nav>
+
+  <div ng-view></div>
+
+</body>
+</html>

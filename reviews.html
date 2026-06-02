@@ -1,0 +1,160 @@
+<div style="
+  background-image: url('review.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+">
+
+  <!-- Page Heading -->
+  <div style="
+    text-align: center;
+    margin-bottom: 40px;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 15px;
+  ">
+    <h1 style="font-size: 48px; margin-bottom: 10px;">🌟 Customer Reviews 🌟</h1>
+    <p style="font-size: 20px;">"A coffee shared with a friend is happiness tasted and time well spent."</p>
+  </div>
+
+  <!-- Reviews Section -->
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 1200px;
+  ">
+
+    <!-- Review Card 1 -->
+    <div style="
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    ">
+      <h3>Sarah M.</h3>
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"The coffee and atmosphere are absolutely amazing! Nova Brew is my second home!"</p>
+    </div>
+
+    <!-- Review Card 2 -->
+    <div style="
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    ">
+      <h3>John D.</h3>
+      <p>⭐⭐⭐⭐</p>
+      <p>"Love the live music on weekends and the coffee is top-notch!"</p>
+    </div>
+
+    <!-- Review Card 3 -->
+    <div style="
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    ">
+      <h3>Priya S.</h3>
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"Perfect spot to unwind after a busy day. Cozy, friendly and delicious coffee!"</p>
+    </div>
+
+  </div>
+
+  <!-- Feedback Form -->
+  <div style="
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+  ">
+    <h2 style="margin-bottom: 20px;">💬 Share Your Experience</h2>
+
+    <form id="feedbackForm" onsubmit="submitFeedback(event)" style="display: flex; flex-direction: column; gap: 15px;">
+      
+      <input type="text" id="customerName" placeholder="Your Name" required style="
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+      ">
+      
+      <textarea id="customerFeedback" placeholder="Your Feedback" required rows="4" style="
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        resize: none;
+      "></textarea>
+
+      <select id="customerRating" required style="
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+      ">
+        <option value="">Select Rating</option>
+        <option>⭐</option>
+        <option>⭐⭐</option>
+        <option>⭐⭐⭐</option>
+        <option>⭐⭐⭐⭐</option>
+        <option>⭐⭐⭐⭐⭐</option>
+      </select>
+      
+      <button type="submit" style="
+        padding: 15px;
+        background-color: #ff9900;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      " onmouseover="this.style.backgroundColor='#e68a00'" onmouseout="this.style.backgroundColor='#ff9900'">
+        Submit Feedback
+      </button>
+
+    </form>
+  </div>
+
+</div>
+
+<!-- JavaScript for feedback submission -->
+<script>
+  function submitFeedback(event) {
+    event.preventDefault(); // Prevent form from refreshing
+
+    var name = document.getElementById('customerName').value;
+    var feedback = document.getElementById('customerFeedback').value;
+    var rating = document.getElementById('customerRating').value;
+
+    if (name && feedback && rating) {
+      alert('Thank you, ' + name + '! Your feedback and rating (' + rating + ') have been recorded. 😊');
+
+      // Clear form after submission
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerFeedback').value = '';
+      document.getElementById('customerRating').value = '';
+    } else {
+      alert('Please complete all fields.');
+    }
+  }
+</script>

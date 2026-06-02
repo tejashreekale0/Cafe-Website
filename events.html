@@ -1,0 +1,95 @@
+<div style="
+  background-image: url('event.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 20px;
+  color: white;
+">
+
+  <!-- Events Section -->
+  <div style="
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 800px;
+    margin-top: 40px;
+  ">
+    <h2>Upcoming Events at Nova Brew</h2>
+
+    <p>🎵 <strong>Live Acoustic Nights</strong> - Every Friday at 6:30 PM</p>
+    <p>🎤 <strong>Summer Concert Series</strong> - May 15th, 7:00 PM onwards</p>
+    <p>🎨 <strong>Latte Art Workshop</strong> - 1st Saturday of every month</p>
+    <p>📚 <strong>Book & Brew Club</strong> - Every Wednesday at 5:00 PM</p>
+    <p>☕ <strong>Barista Meet & Greet</strong> - April 30th at 4:00 PM</p>
+
+    <p style="margin-top: 20px;">Join us and make your coffee time extra special!</p>
+  </div>
+
+  <!-- Registration Form Section -->
+  <div style="
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+  ">
+    <h3>Register for an Event</h3>
+
+    <form onsubmit="submitForm(event)" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+      <input type="text" id="name" placeholder="Full Name" required style="padding: 10px; border-radius: 8px; border: none;">
+      <input type="email" id="email" placeholder="Email Address" required style="padding: 10px; border-radius: 8px; border: none;">
+      <select id="event" required style="padding: 10px; border-radius: 8px; border: none;">
+        <option value="">Select Event</option>
+        <option>Live Acoustic Nights</option>
+        <option>Summer Concert Series</option>
+        <option>Latte Art Workshop</option>
+        <option>Book & Brew Club</option>
+        <option>Barista Meet & Greet</option>
+      </select>
+      <button type="submit" style="
+        padding: 12px;
+        background-color: #ff9900;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+      ">
+        Submit Registration
+      </button>
+    </form>
+  </div>
+
+</div>
+
+<!-- JavaScript to handle form submit -->
+<script>
+  function submitForm(event) {
+    event.preventDefault(); // Stop form from refreshing the page
+
+    var name = document.getElementById('name').value;
+    var email = document.getElementById('email').value;
+    var selectedEvent = document.getElementById('event').value;
+
+    if (name && email && selectedEvent) {
+      alert('Registered Successfully!\nThank you, ' + name + ', for registering for ' + selectedEvent + '.');
+
+      // Clear the form
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('event').value = '';
+    } else {
+      alert('Please fill out all fields.');
+    }
+  }
+</script>

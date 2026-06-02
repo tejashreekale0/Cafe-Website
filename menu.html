@@ -1,0 +1,87 @@
+<div style="
+  background-image: url('menu.jpg'); 
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  width: 100%; 
+  min-height: 100vh; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-family: 'Times New Roman', Times, serif; 
+  padding: 40px; 
+  color: white;
+" ng-app="menuApp" ng-controller="menuCtrl">
+
+  <!-- Flex container for Menu and Scanner -->
+  <div style="
+    display: flex; 
+    flex-wrap: wrap;
+    background-color: rgba(0, 0, 0, 0.7); 
+    border-radius: 15px; 
+    overflow: hidden; 
+    max-width: 1300px; 
+    width: 100%;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  ">
+
+    <!-- Menu Section -->
+    <div style="
+      flex: 1; 
+      padding: 40px; 
+      text-align: center; 
+      border-right: 2px solid rgba(255,255,255,0.2);
+      min-width: 300px;
+    ">
+      <h2 style="font-size: 38px; margin-bottom: 15px;">Nova Brew Menu</h2>
+      <p style="font-size: 18px; margin-bottom: 30px; font-style: Times New Roman; color: #ffcc00;">
+        "Wake Up and Smell the Coffee!"
+      </p>
+
+      <p style="font-size: 20px; margin: 10px 0;"><strong>☕Espresso</strong> - ₹120</p>
+      <p style="font-size: 20px; margin: 10px 0;"><strong>☕Cappuccino</strong> - ₹150</p>
+      <p style="font-size: 20px; margin: 10px 0;"><strong>☕Latte</strong> - ₹160</p>
+      <p style="font-size: 20px; margin: 10px 0;"><strong>🥐Croissant</strong> - ₹80</p>
+      <p style="font-size: 20px; margin: 10px 0;"><strong>🍰Cheesecake</strong> - ₹180</p>
+      <p style="font-size: 20px; margin: 10px 0;"><strong>🥗Caesar Salad</strong> - ₹200</p>
+
+       </div>
+
+    <!-- QR Scanner Section -->
+    <div style="
+      flex: 1; 
+      padding: 40px; 
+      text-align: center;
+      min-width: 300px;
+    ">
+      <h3 style="font-size: 30px;">Scan & Order</h3>
+      <p style="margin-top: 10px; font-style: Times New Roman; color: #ffcc00;">
+        "Fast, Fresh & Fabulous!"
+      </p>
+
+      <img src="qr.png" alt="Scan to Order" style="
+        margin-top: 30px; 
+        width: 250px; 
+        height: 250px; 
+        border: 5px solid white; 
+        border-radius: 20px; 
+        transition: transform 0.3s;
+        cursor: pointer;
+      " onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+
+      <p style="margin-top: 20px;">Point your camera at the QR code to start your order!</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- AngularJS -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script>
+  var app = angular.module('menuApp', []);
+  app.controller('menuCtrl', function($scope) {
+    // You can add dynamic menu or scanner logic here
+  });
+</script>

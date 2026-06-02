@@ -1,0 +1,91 @@
+<div style="background-image: url('images/contact.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; width: 100%; min-height: 130vh; font-family: 'Times New Roman', Times, serif; padding: 50px 20px; color: white; display: flex; flex-direction: column; align-items: center;">
+
+  <!-- Header Section -->
+  <div style="background-color: rgba(0, 0, 0, 0.6); padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 50px; max-width: 900px;">
+    <h1 style="font-size: 48px;">📞 Contact Nova Brew Cafe</h1>
+    <p style="font-size: 22px; margin-top: 15px;">Where every cup tells a story... Let's connect over coffee ☕✨</p>
+  </div>
+
+  <!-- Main Content -->
+  <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; width: 100%; max-width: 1300px;">
+
+    <!-- Contact Form -->
+    <div style="background-color: rgba(0, 0, 0, 0.8); padding: 40px; border-radius: 15px; flex: 1; min-width: 320px;">
+      <h2 style="margin-bottom: 10px;">💌 Book Your Table or Drop Us a Message</h2>
+      <p style="font-size: 18px; margin-bottom: 20px;">"A brew shared is a bond created." Reserve your moment with us! 🌟</p>
+
+      <form id="contactForm" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="text" id="contactName" placeholder="Your Name" required style="padding: 12px; border-radius: 8px; border: none;">
+        <input type="email" id="contactEmail" placeholder="Your Email" required style="padding: 12px; border-radius: 8px; border: none;">
+        <input type="time" id="contactTime" required style="padding: 12px; border-radius: 8px; border: none;">
+        <textarea id="contactMessage" placeholder="Your Message or Special Request" required rows="5" style="padding: 12px; border-radius: 8px; border: none; resize: none;"></textarea>
+        <button type="submit" style="padding: 15px; background-color: #ff9900; color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.backgroundColor='#e68a00'" onmouseout="this.style.backgroundColor='#ff9900'">
+          🚀 Send & Book
+        </button>
+      </form>
+    </div>
+
+    <!-- Contact Info and Map -->
+    <div style="display: flex; flex-direction: column; gap: 20px; flex: 1; min-width: 320px;">
+
+      <!-- Info Box -->
+      <div style="background-color: rgba(0, 0, 0, 0.8); padding: 30px; border-radius: 15px; text-align: center;">
+        <h2 style="margin-bottom: 15px;">📍 Visit Nova Brew Cafe</h2>
+        <p style="margin-bottom: 10px;"><strong>Address:</strong> Nova Brew cafe, MG Road, Bengaluru, India</p>
+        <p style="margin-bottom: 10px;"><strong>Phone:</strong> +91 9876543210</p>
+        <p style="margin-bottom: 10px;"><strong>Email:</strong> hello@novabrewcafe.in</p>
+        <p><strong>Hours:</strong>
+          <li>Monday - Friday: 7:00 AM - 7:00 PM</li>
+          <li>Saturday - Sunday: 8:00 AM - 5:00 PM</li>
+        </p>
+        <p style="margin-top: 15px; font-style: italic;">"Where your table is reserved and your coffee dreams come true!" ☕💬</p>
+      </div>
+
+      <!-- Google Map -->
+      <div style="border-radius: 15px; overflow: hidden;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.7371300437634!2d77.5945623748485!3d12.97159873946164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c509c6b9%3A0x9b8a5b0a2cf4e8c4!2sNova%20Brew%20Caf%C3%A9!5e0!3m2!1sen!2sin!4v1687423456100!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- JavaScript to Handle Form Submission to Backend -->
+<script>
+  document.getElementById('contactForm').addEventListener('submit', async function(event) {
+    event.preventDefault(); // Stop page reload
+
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const time = document.getElementById('contactTime').value;
+    const message = document.getElementById('contactMessage').value;
+
+    const data = {
+      name: name,
+      email: email,
+      time: time,
+      message: message
+    };
+
+    try {
+      const response = await fetch('https://your-backend-url.com/api/bookings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        alert('🎉 Thank you ' + name + '! Your table is booked for ' + time + '. We look forward to seeing you!');
+        document.getElementById('contactForm').reset(); // Clear form
+      } else {
+        alert('⚠️ Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('⚠️ Failed to connect to server.');
+    }
+  });
+</script>
